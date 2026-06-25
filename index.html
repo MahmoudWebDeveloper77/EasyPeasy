@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EasyPeasy · Understand It Until It's Bulletproof</title>
+  <meta name="description" content="An interactive course that teaches, questions, challenges, and scores your understanding of the EasyPeasy method." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Spectral:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app" aria-live="polite">
+    <!-- Views are rendered here by js/app.js -->
+  </div>
+
+  <!-- Persistent top bar (hidden until onboarded) -->
+  <header id="topbar" class="topbar" hidden>
+    <button id="home-btn" class="topbar__brand" type="button" aria-label="Back to your path">
+      <span class="topbar__mark" aria-hidden="true"></span>
+      <span class="topbar__name">EasyPeasy</span>
+    </button>
+    <div class="topbar__progress" aria-hidden="true">
+      <div class="topbar__progress-fill" id="topbar-progress-fill"></div>
+    </div>
+    <button id="settings-btn" class="topbar__settings" type="button" aria-label="Settings">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </header>
+
+  <!-- Settings dialog -->
+  <div id="settings-modal" class="modal" hidden>
+    <div class="modal__backdrop" data-close-settings></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <h2 id="settings-title" class="modal__title">Settings</h2>
+      <label class="field">
+        <span class="field__label">Groq API key</span>
+        <input id="settings-key" class="field__input" type="password" placeholder="gsk_..." autocomplete="off" spellcheck="false" />
+        <span class="field__hint">Free tier key from console.groq.com. Stored only in this browser — nothing uploaded anywhere else.</span>
+      </label>
+      <div class="modal__actions">
+        <button id="settings-reset" class="btn btn--ghost btn--danger" type="button">Reset all my progress</button>
+        <div class="modal__actions-right">
+          <button data-close-settings class="btn btn--ghost" type="button">Close</button>
+          <button id="settings-save" class="btn btn--primary" type="button">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/svg.js"></script>
+  <script src="js/curriculum.js"></script>
+  <script src="js/claude.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/benefits.js"></script>
+</body>
+</html>
